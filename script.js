@@ -1,99 +1,277 @@
 // ============================================================
-//  НАСТРОЙКИ API
+// ДАННЫЕ КАТАЛОГА
+// Все названия, описания, цены, ссылки и пути к фото находятся здесь.
+// Фотографии положи в папку images/ с указанными именами.
 // ============================================================
-const SUPABASE_URL = 'https://cnrgmrwxglmkysqvvivh.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_DtksfpZ0Nn1-SJBbiyETfw_Ak8t807o';
-const API_URL = `${SUPABASE_URL}/rest/v1/wishes`;
 
-const CACHE_KEY = 'wishlist_data_cache';
-let currentFilter = 'wanted';
-let activeWishId = null;
-let wishes = [];
 const IMAGES_PATH = 'images/';
-const currencySymbols = { RUB: '₽', USD: '$', EUR: '€' };
 
+const WISHES = [
+{
+  id: 1,
+  name: 'MacBook Pro 14″',
+  price: 219990,
+  currency: 'RUB',
+  description: 'Apple MacBook Pro 14" (2026). Процессор M5 Pro, 15-ядерный CPU, 16-ядерный GPU, 24 ГБ объединённой памяти, SSD 1 ТБ. Цвет: Space Black (чёрный космос). Артикул MGDR4.',
+  image: 'MacBook.png',
+  url: 'https://pitergsm.ru/catalog/mac/macbook-pro/macbook-pro-14-2026/161399/'
+},
+  {
+    id: 2,
+    name: 'Magnetic wireless charger',
+    price: 2990,
+    currency: 'RUB',
+    description: 'Hoco CQ3 Folding 3-in-1 magnetic wireless fast charger',
+    image: 'Hoco.png',
+    url: 'https://pitergsm.ru/catalog/accessories/zaryadnye-ustroystva/besprovodnye-zaryadki/35582/'
+  },
+  {
+    id: 3,
+    name: 'Batmobil',
+    price: 2010,
+    currency: 'EUR',
+    description: 'Batmobil aus Batmans Lego',
+    image: 'orig.png',
+    url: ''
+  },
+  {
+    id: 4,
+    name: 'Кропнутая куртка-пальто',
+    price: 7990,
+    currency: 'RUB',
+    description: 'Размер 48-50',
+    image: 'coat.png',
+    url: 'https://www.avito.ru/cherepovets/odezhda_obuv_aksessuary/soulgallery_kropnutaya_kurtka_8371177799'
+  },
+  {
+    id: 5,
+    name: 'Коврик starfit',
+    price: 1590,
+    currency: 'RUB',
+    description: 'Размер 185, черный',
+    image: 'starfit.png',
+    url: 'https://www.ozon.ru/product/kovrik-dlya-yogi-i-fitnesa-tolstyy-sportivnyy-starfit-351657869/?at=1hCp1NWx-Ss0AZ0T675oHaZ69L9hHTee&sh=evl7338k5w'
+  },
+  {
+    id: 6,
+    name: 'Apple iPhone',
+    price: 129000,
+    currency: 'RUB',
+    description: 'Apple iPhone 17 Pro 512GB,nano-SIM + eSIM, Deep Blue',
+    image: 'IPhone.png',
+    url: 'https://pitergsm.ru/catalog/phones/iphone/iphone-17-pro/nano-sim-esim/121091/'
+  },
+  {
+    id: 7,
+    name: 'Электрическая зубная щетка',
+    price: 5490,
+    currency: 'RUB',
+    description: 'Oral-B Pro 3',
+    image: 'Oral-B-Pro-3.png',
+    url: ''
+  },
+  {
+    id: 8,
+    name: 'Корабль Капитана Джека Воробья',
+    price: 55990,
+    currency: 'RUB',
+    description: 'LEGO Пиратский корабль Капитана Джека Воробья',
+    image: 'Korable.png',
+    url: ''
+  },
+  {
+    id: 9,
+    name: 'Лонгслив Levis',
+    price: 1290,
+    currency: 'RUB',
+    description: 'Размер 48-50',
+    image: 'LEVIS.png',
+    url: 'https://www.avito.ru/moskva/odezhda_obuv_aksessuary/longsliv_levis_8399088243?context=H4sIAAAAAAAA_0q0MrKqLrYytlIqLkpWsi62srRSSkssyy_KLEktBvENrZQqQLSRkZVSQJ6uX1pisVtIYGpKSL55lkuwuZtpupJ1LSAAAP__gEtCnkYAAAA'
+  },
+  {
+    id: 10,
+    name: 'Nike sneakers',
+    price: 15990,
+    currency: 'RUB',
+    description: "Nike Air Max 95 Essential 'Triple Black' 43-44",
+    image: 'blak-kroks.png',
+    url: 'https://www.avito.ru/moskva/odezhda_obuv_aksessuary/nike_air_max_95_essential_triple_black_7804630795?context=H4sIAAAAAAAA_0q0MrKqLrYytlIqLkpWsi62srRSSkssyy_KLEktBvENrZQqQLSRkZWSZXpKeY5LpmeIQWVwhWFWgXNYWZZzoJJ1LSAAAP__5LZODEYAAAA'
+  },
+  {
+    id: 11,
+    name: 'Сноуборд Rome RAVINE',
+    price: 69990,
+    currency: 'RUB',
+    description: '',
+    image: 'Snowboard.png',
+    url: 'https://trial-sport.ru/catalog/51526/1070639/3131341'
+  },
+  {
+    id: 12,
+    name: 'Браслет из серебра',
+    price: 5990,
+    currency: 'RUB',
+    description: 'Размер 18',
+    image: 'sokolov-fly.png',
+    url: 'https://sokolov.ru/jewelry-catalog/product/94050987/?size=18'
+  },
+  {
+    id: 13,
+    name: 'Подсветка для монитора',
+    price: 2390,
+    currency: 'RUB',
+    description: 'Радужная автоматическая подсветка, 4-х сторонняя, размер 27 дюймов',
+    image: 'backlight.png',
+    url: 'https://www.ozon.ru/product/chetyr-polosy-svetodiodnaya-lenta-s-adaptivnoy-podsvetkoy-dlya-monitorov-27-skydimo-ambilight-1509951307/?at=1kqp1UmLwCp-jtu1F56DZ4IJDd6vGvrq&sh=evl739uqNg'
+  },
+  {
+    id: 14,
+    name: 'Худи Gucci с лампасами',
+    price: 777,
+    currency: 'RUB',
+    description: 'Только оригинал, размер 48-50',
+    image: 'Gucci.png',
+    url: ''
+  },
+  {
+    id: 15,
+    name: 'Nike sneakers',
+    price: 16990,
+    currency: 'RUB',
+    description: 'Nike Shox TL Black University Red Gradient',
+    image: 'NikeShoxTL.png',
+    url: 'https://www.avito.ru/sankt-peterburg/odezhda_obuv_aksessuary/nike_shox_tl_black_university_red_gradient_7636502929?slocation=107621&context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjA7czoxOiJ4IjtzOjE2OiJ1dnZSUWNYY2hPVXhtaW55Ijt9HXckpD8AAAA'
+  },
+{
+  id: 16,
+  name: 'Беспроводные игровые наушники HyperX',
+  price: 9990,
+  currency: 'RUB',
+  description: 'Белые полноразмерные беспроводные игровые наушники с микрофоном. Радиоканал 2.4 ГГц, USB Type-C, Bluetooth. Артикул Ozon: 6129591892.',
+  image: 'HyperX.png',
+  url: 'https://www.ozon.ru/product/hyperx-naushniki-besprovodnye-s-mikrofonom-1more-aero-radiokanal-usb-type-c-belyy-6129591892/'
+},
+  {
+    id: 17,
+    name: 'Кошелек Christian Louboutin',
+    price: 4990,
+    currency: 'RUB',
+    description: '',
+    image: 'Wallet.png',
+    url: 'https://www.avito.ru/sankt-peterburg/odezhda_obuv_aksessuary/koshelek_vizitnitsa_christian_louboutin_novaya_8472772624?context=H4sIAAAAAAAA_0q0MrKqLrYytlIqLkpWsi62srRSSkssyy_KLEktBvENrZQqQLZkZVSvlG4S1ayY0FwaWpKcLJXZKJffIRZoJJ1LSAAAP__mZf52kYAAAA'
+  },
+  {
+    id: 18,
+    name: 'Браслет Hermes',
+    price: 1399,
+    currency: 'RUB',
+    description: '',
+    image: 'Hermes.png',
+    url: 'https://www.avito.ru/saransk/chasy_i_ukrasheniya/braslet_hermes_seryy_s_chernym_komplekt_8390574510?context=H4sIAAAAAAAA_0q0MrKqLrYytlIqLkpWsi62srRSSkssyy_KLEktBvENrZQqQLZkZWSf6lZhaVpWFKgt5FLkZtrhbOvk1lIuZJ1LSAAAP__WbJbskYAAAA'
+  },
+  {
+  id: 19,
+  name: 'Свитер Polo Ralph Lauren',
+  price: 3690,
+  currency: 'RUB',
+  description: 'Размер М',
+  image: 'Polo.png',
+  url: 'https://www.avito.ru/sankt-peterburg/odezhda_obuv_aksessuary/sviter_polo_ralph_lauren_8509265016'
+},
+{
+  id: 20,
+  name: 'Polo Ralph Lauren — свитер',
+  price: 2090,
+  currency: 'RUB',
+  description: 'Размер M',
+  image: 'Polo2.png',
+  url: 'https://www.avito.ru/moskva/odezhda_obuv_aksessuary/polo_ralph_lauren_sviter_8482305766'
+}
+];
+
+const currencySymbols = { RUB: '₽', USD: '$', EUR: '€' };
 const wishList = document.getElementById('wish-list');
 const emptyState = document.getElementById('empty-state');
 
-// ============================================================
-//  ОБРАТНЫЙ ОТСЧЁТ
-// ============================================================
+const modalOverlay = document.getElementById('modal-overlay');
+const modalTitle = document.getElementById('modal-title');
+const modalImage = document.getElementById('modal-image');
+const modalPrice = document.getElementById('modal-price');
+const modalDescription = document.getElementById('modal-description');
+const modalLink = document.getElementById('modal-link');
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+function formatPrice(price, currency = 'RUB') {
+  if (price === null || price === undefined || price === '') return '';
+  const symbol = currencySymbols[currency] || currency;
+  const formatted = Number(price).toLocaleString('ru-RU');
+  return currency === 'RUB' ? `${formatted} ${symbol}` : `${symbol}${formatted}`;
+}
+
+// Обратный отсчёт до 6 декабря
 const BIRTHDAY = new Date(new Date().getFullYear(), 11, 6);
 if (BIRTHDAY < new Date()) BIRTHDAY.setFullYear(BIRTHDAY.getFullYear() + 1);
 
 function updateCountdown() {
   const diff = BIRTHDAY - new Date();
-  if (diff <= 0) { document.getElementById('countdown-text').textContent = 'Сегодня'; return; }
-  
+  const countdown = document.getElementById('countdown-text');
+
+  if (diff <= 0) {
+    countdown.textContent = 'Сегодня';
+    return;
+  }
+
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff / 3600000) % 24);
   const m = Math.floor((diff / 60000) % 60);
-  
   const pad = n => String(n).padStart(2, '0');
-  
-  // Оборачиваем буквы в тег <small>
-  document.getElementById('countdown-text').innerHTML = 
+
+  countdown.innerHTML =
     `${pad(d)}<small>д</small> ${pad(h)}<small>ч</small> ${pad(m)}<small>м</small>`;
 }
-setInterval(updateCountdown, 1000); 
-updateCountdown();
 
-// ============================================================
-//  ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-// ============================================================
-function formatPrice(price, currency) {
-  if (!price) return '';
-  const cur = currency || 'RUB';
-  const symbol = currencySymbols[cur] || '₽';
-  const formatted = Number(price).toLocaleString('ru-RU');
-  return cur === 'RUB' ? `${formatted} ${symbol}` : `${symbol}${formatted}`;
-}
-
-function renderSkeletons() {
-  emptyState.style.display = 'none';
-  const card = `
-    <div class="wish-card skeleton">
-      <div class="sk-line sk-title"></div>
-      <div class="sk-image"></div>
-      <div class="sk-line sk-price"></div>
-    </div>
-  `;
-  wishList.innerHTML = card.repeat(6);
-  drawDividers();
-}
-
-// ============================================================
-//  ЗАГРУЗКА И ОТРИСОВКА
-// ============================================================
 function renderWishes() {
-  const filtered = wishes.filter(w => w.status === currentFilter);
-
-  if (filtered.length === 0) {
+  if (!WISHES.length) {
     wishList.innerHTML = '';
-    emptyState.style.display = '';
+    emptyState.hidden = false;
     return;
   }
-  emptyState.style.display = 'none';
 
-  wishList.innerHTML = filtered.map(w => {
-    const imageHTML = w.image ? `<div class="wish-image"><img src="${IMAGES_PATH}${w.image}" alt="" loading="lazy"></div>` : '';
-    const priceHTML = w.price ? `<div class="price">${formatPrice(w.price, w.currency)}</div>` : '';
-    let extraClass = w.status === 'reserved' ? 'is-reserved' : '';
+  emptyState.hidden = true;
+  wishList.innerHTML = WISHES.map(wish => {
+    const imageHTML = wish.image
+      ? `<div class="wish-image"><img src="${IMAGES_PATH}${encodeURIComponent(wish.image)}" alt="${escapeHTML(wish.name)}" loading="lazy"></div>`
+      : '';
+    const priceHTML = wish.price
+      ? `<div class="price">${escapeHTML(formatPrice(wish.price, wish.currency))}</div>`
+      : '';
 
     return `
-      <article class="wish-card ${extraClass}" data-id="${w.id}">
-        <h3>${w.name}</h3>
+      <article class="wish-card" data-id="${wish.id}" tabindex="0" role="button" aria-label="Подробнее: ${escapeHTML(wish.name)}">
+        <h3>${escapeHTML(wish.name)}</h3>
         ${imageHTML}
         ${priceHTML}
       </article>
     `;
   }).join('');
 
-  document.querySelectorAll('.wish-card').forEach(card => {
-    card.addEventListener('click', () => openModal(Number(card.dataset.id)));
+  wishList.querySelectorAll('.wish-card').forEach(card => {
+    const open = () => openModal(Number(card.dataset.id));
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
   });
 
-  document.querySelectorAll('.wish-card img').forEach(img => {
+  wishList.querySelectorAll('.wish-card img').forEach(img => {
     img.addEventListener('load', drawDividers);
     img.addEventListener('error', drawDividers);
   });
@@ -102,276 +280,90 @@ function renderWishes() {
   observeCards();
 }
 
-async function loadWishes() {
-  const cached = localStorage.getItem(CACHE_KEY);
-
-  if (cached) {
-    try {
-      wishes = JSON.parse(cached);
-      renderWishes();
-    } catch(e) {}
-  } else {
-    renderSkeletons();
-  }
-
-  // ← Таймаут 12 секунд
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-  try {
-    const res = await fetch(`${API_URL}?select=*&order=id.asc`, {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-
-    if (!res.ok) throw new Error('Network error');
-
-    wishes = await res.json();
-    localStorage.setItem(CACHE_KEY, JSON.stringify(wishes));
-    renderWishes();
-
-  } catch (err) {
-    clearTimeout(timeoutId);
-    console.log('Работаем с локальными данными:', err.name);
-
-    if (!cached) {
-      wishList.innerHTML = '';
-      emptyState.style.display = '';
-      emptyState.querySelector('.empty-text').textContent =
-        'Не удалось загрузить. Потяните вниз, чтобы обновить';
-    }
-  }
-}
-
-// ============================================================
-//  ОСНОВНАЯ МОДАЛКА
-// ============================================================
-const modalOverlay = document.getElementById('modal-overlay');
-const modalTitle = document.getElementById('modal-title');
-const modalImage = document.getElementById('modal-image');
-const modalPrice = document.getElementById('modal-price');
-const modalDescription = document.getElementById('modal-description'); // Новая переменная
-const modalLink = document.getElementById('modal-link');
-const modalAction = document.getElementById('modal-action');
-
 function openModal(id) {
-  const wish = wishes.find(w => w.id === id);
+  const wish = WISHES.find(item => item.id === id);
   if (!wish) return;
-  activeWishId = id;
 
-  // Название
   modalTitle.textContent = wish.name;
-  
-  // Картинка
+
   if (wish.image) {
-    modalImage.innerHTML = `<img src="${IMAGES_PATH}${wish.image}" alt="">`;
+    modalImage.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = `${IMAGES_PATH}${wish.image}`;
+    img.alt = wish.name;
+    modalImage.appendChild(img);
     modalImage.style.display = '';
   } else {
+    modalImage.innerHTML = '';
     modalImage.style.display = 'none';
   }
 
-  // Цена
-  modalPrice.textContent = wish.price ? formatPrice(wish.price, wish.currency) : '';
+  modalPrice.textContent = formatPrice(wish.price, wish.currency);
+  modalDescription.textContent = wish.description || '';
 
-  // Описание (поддерживает и русское 'описание', и английское 'description')
-  const desc = wish['описание'] || wish.description || '';
-  modalDescription.textContent = desc;
-
-  // Ссылка
-  if (wish.url && wish.url !== 'ноль' && wish.url !== 'Ноль') {
+  if (wish.url) {
     modalLink.href = wish.url;
     modalLink.style.display = '';
   } else {
+    modalLink.removeAttribute('href');
     modalLink.style.display = 'none';
   }
 
-  // Логика кнопки (Забронировать / Снять бронь)
-  if (wish.status === 'wanted') {
-    modalAction.textContent = 'Забронировать';
-    modalAction.className = 'modal-action';
-    modalAction.disabled = false;
-  } else {
-    modalAction.textContent = 'Снять бронь';
-    modalAction.className = 'modal-action is-reserved';
-    modalAction.disabled = false;
-  }
-
   modalOverlay.classList.add('active');
+  modalOverlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  document.getElementById('modal-close').focus();
 }
 
 function closeModal() {
   modalOverlay.classList.remove('active');
+  modalOverlay.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  activeWishId = null;
 }
 
 document.getElementById('modal-close').addEventListener('click', closeModal);
-modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
-
-// ============================================================
-//  МОДАЛКА PIN-КОДА
-// ============================================================
-const pinOverlay = document.getElementById('pin-modal-overlay');
-const pinInput = document.getElementById('pin-input');
-const pinError = document.getElementById('pin-error');
-const pinSubmit = document.getElementById('pin-submit');
-let pinActionType = 'book';
-
-function openPinModal(action) {
-  pinActionType = action;
-  pinInput.value = '';
-  pinError.style.display = 'none';
-  
-  // СБРОС КНОПКИ (Возвращаем текст и включаем клики)
-  pinSubmit.textContent = 'Подтвердить';
-  pinSubmit.disabled = false;
-
-  pinOverlay.querySelector('.modal-title').textContent = 
-    action === 'book' ? 'Придумайте 4-значный код' : 'Введите ваш код';
-  pinOverlay.querySelector('.modal-body p').textContent = 
-    action === 'book' 
-      ? 'Запомните его, чтобы потом отменить бронь!' 
-      : 'Введите код, который вы указали при бронировании.';
-
-  pinOverlay.classList.add('active');
-  setTimeout(() => pinInput.focus(), 100);
-}
-
-function closePinModal() {
-  pinOverlay.classList.remove('active');
-  // СБРОС КНОПКИ (На случай, если закрыли во время загрузки)
-  pinSubmit.textContent = 'Подтвердить';
-  pinSubmit.disabled = false;
-}
-
-document.getElementById('pin-modal-close').addEventListener('click', closePinModal);
-pinOverlay.addEventListener('click', e => { if (e.target === pinOverlay) closePinModal(); });
-
-pinInput.addEventListener('input', () => {
-  pinInput.value = pinInput.value.replace(/\D/g, '');
+modalOverlay.addEventListener('click', event => {
+  if (event.target === modalOverlay) closeModal();
 });
-
-pinSubmit.addEventListener('click', async () => {
-  const code = pinInput.value;
-  pinError.style.display = 'none';
-
-  if (code.length !== 4) {
-    pinError.textContent = 'Код должен состоять из 4 цифр';
-    pinError.style.display = 'block';
-    return;
-  }
-
-  if (!activeWishId) return;
-  const wish = wishes.find(w => w.id === activeWishId);
-  if (!wish) return;
-
-  pinSubmit.disabled = true;
-  pinSubmit.textContent = 'Проверка...';
-
-  if (pinActionType === 'cancel' && wish.reserved_by !== code) {
-    pinError.textContent = 'Неверный код! Попробуйте снова.';
-    pinError.style.display = 'block';
-    pinSubmit.disabled = false;
-    pinSubmit.textContent = 'Подтвердить';
-    return;
-  }
-
-  const newStatus = pinActionType === 'book' ? 'reserved' : 'wanted';
-  const newReservedBy = pinActionType === 'book' ? code : null;
-
-  try {
-    const res = await fetch(`${API_URL}?id=eq.${activeWishId}`, {
-      method: 'PATCH',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        status: newStatus,
-        reserved_by: newReservedBy,
-        reserved_at: newReservedBy ? new Date().toISOString() : null
-      })
-    });
-
-    if (!res.ok) throw new Error();
-
-    wish.status = newStatus;
-    wish.reserved_by = newReservedBy;
-    localStorage.setItem(CACHE_KEY, JSON.stringify(wishes));
-    
-    closePinModal();
-    closeModal();
-    renderWishes();
-
-  } catch (err) {
-    pinError.textContent = 'Ошибка соединения. Попробуйте позже.';
-    pinError.style.display = 'block';
-    pinSubmit.disabled = false;
-    pinSubmit.textContent = 'Подтвердить';
-  }
-});
-
-// ============================================================
-//  ДЕЙСТВИЕ КНОПКИ В ОСНОВНОЙ МОДАЛКЕ
-// ============================================================
-modalAction.addEventListener('click', () => {
-  if (!activeWishId) return;
-  const wish = wishes.find(w => w.id === activeWishId);
-  if (!wish) return;
-
-  if (wish.status === 'wanted') {
-    openPinModal('book');
-  } else if (wish.status === 'reserved') {
-    openPinModal('cancel');
-  }
-});
-
-// ============================================================
-//  ФИЛЬТРЫ И РАЗДЕЛИТЕЛИ
-// ============================================================
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = btn.dataset.filter;
-    
-    // Если данные ещё не загрузились, показываем скелетоны
-    if (wishes.length === 0) renderSkeletons();
-    else renderWishes();
-  });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeModal();
 });
 
 function drawDividers() {
   document.querySelectorAll('.card-divider').forEach(el => el.remove());
-  const cards = Array.from(document.querySelectorAll('.wish-card')).filter(c => c.style.display !== 'none');
+  const cards = Array.from(document.querySelectorAll('.wish-card'));
   if (!cards.length) return;
 
   cards.forEach(card => {
-    const s = getComputedStyle(card);
-    const pt = parseFloat(s.paddingTop), pb = parseFloat(s.paddingBottom), pl = parseFloat(s.paddingLeft), pr = parseFloat(s.paddingRight);
-    
-    const r = document.createElement('div'); r.className = 'card-divider card-divider-right';
-    r.style.cssText = `position:absolute;top:${pt}px;right:-2px;width:2px;height:${card.offsetHeight-pt-pb}px;background:#FF6347;border-radius:10px;z-index:1;`;
-    card.appendChild(r);
+    const style = getComputedStyle(card);
+    const pt = parseFloat(style.paddingTop);
+    const pb = parseFloat(style.paddingBottom);
+    const pl = parseFloat(style.paddingLeft);
+    const pr = parseFloat(style.paddingRight);
 
-    const b = document.createElement('div'); b.className = 'card-divider card-divider-bottom';
-    b.style.cssText = `position:absolute;left:${pl}px;bottom:-2px;width:${card.offsetWidth-pl-pr}px;height:2px;background:#FF6347;border-radius:10px;z-index:1;`;
-    card.appendChild(b);
+    const right = document.createElement('div');
+    right.className = 'card-divider card-divider-right';
+    right.style.cssText = `position:absolute;top:${pt}px;right:-2px;width:2px;height:${card.offsetHeight - pt - pb}px;background:#FF6347;border-radius:10px;z-index:1;`;
+    card.appendChild(right);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'card-divider card-divider-bottom';
+    bottom.style.cssText = `position:absolute;left:${pl}px;bottom:-2px;width:${card.offsetWidth - pl - pr}px;height:2px;background:#FF6347;border-radius:10px;z-index:1;`;
+    card.appendChild(bottom);
   });
 
   const rows = {};
-  cards.forEach(c => { const top = Math.round(c.getBoundingClientRect().top); (rows[top] ||= []).push(c); });
-  const rowKeys = Object.keys(rows).map(Number).sort((a,b)=>a-b);
+  cards.forEach(card => {
+    const top = Math.round(card.getBoundingClientRect().top);
+    (rows[top] ||= []).push(card);
+  });
+  const rowKeys = Object.keys(rows).map(Number).sort((a, b) => a - b);
 
-  rowKeys.forEach((top, ri) => {
-    const row = rows[top], lastRow = ri === rowKeys.length - 1;
-    row.forEach((card, ci) => {
-      if (ci === row.length - 1) card.querySelector('.card-divider-right')?.remove();
-      if (lastRow) card.querySelector('.card-divider-bottom')?.remove();
+  rowKeys.forEach((top, rowIndex) => {
+    const row = rows[top];
+    row.forEach((card, cardIndex) => {
+      if (cardIndex === row.length - 1) card.querySelector('.card-divider-right')?.remove();
+      if (rowIndex === rowKeys.length - 1) card.querySelector('.card-divider-bottom')?.remove();
     });
   });
 }
@@ -380,14 +372,19 @@ const cardObserver = new ResizeObserver(() => requestAnimationFrame(drawDividers
 function observeCards() {
   document.querySelectorAll('.wish-card').forEach(card => cardObserver.observe(card));
 }
-let resizeT; 
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(drawDividers, 150); });
 
-// ============================================================
-//  СТАРТ
-// ============================================================
-loadWishes();
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(drawDividers, 150);
+});
 
+renderWishes();
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// Сервис-воркер оставлен только для кэширования файлов сайта.
+// Никакие данные каталога на сервер не отправляются.
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }

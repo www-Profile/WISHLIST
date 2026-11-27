@@ -1,77 +1,50 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1a1a1a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Wishlist</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Wishlist</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <header>
       <h1>WISHLIST</h1>
       <p>Список желаний на день рождения</p>
     </header>
 
-    <div class="countdown">
+    <section class="countdown" aria-label="Обратный отсчёт до праздника">
       <span id="countdown-text" class="countdown-value">—</span>
       <span class="countdown-label">До праздника</span>
-    </div>
+    </section>
 
-    <div class="filters">
-      <button class="filter-btn active" data-filter="wanted">Желания</button>
-      <button class="filter-btn" data-filter="reserved">Забронировано</button>
-    </div>
+    <section class="wish-list" id="wish-list" aria-label="Список желаний"></section>
 
-    <!-- Сюда скрипт вставляет карточки -->
-    <div class="wish-list" id="wish-list"></div>
-    
-    <!-- Пустое состояние вынесено отдельно, чтобы не удалялось при рендере карточек -->
-    <div class="empty" id="empty-state" style="display:none">
+    <div class="empty" id="empty-state" hidden>
       <div class="empty-icon">🎁</div>
       <div class="empty-text">Здесь пока ничего нет</div>
     </div>
-  </div>
+  </main>
 
-  <!-- МОДАЛКА КАРТОЧКИ -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal" id="modal">
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <h2 class="modal-title" id="modal-title"></h2>
-        <button class="modal-close" id="modal-close">×</button>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть">×</button>
       </div>
       <div class="modal-body">
         <div class="modal-image" id="modal-image"></div>
         <div class="modal-price" id="modal-price"></div>
-        <div class="modal-description" id="modal-description"></div> <!-- НОВАЯ СТРОКА -->
+        <div class="modal-description" id="modal-description"></div>
       </div>
       <div class="modal-footer">
-        <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener">Открыть ссылку</a>
-        <button class="modal-action" id="modal-action">Забронировать</button>
+        <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">Открыть ссылку</a>
       </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛКА ВВОДА PIN-КОДА (Открывается поверх основной) -->
-  <div class="modal-overlay" id="pin-modal-overlay" style="z-index: 110;">
-    <div class="modal pin-modal">
-      <div class="modal-header">
-        <h2 class="modal-title">Введите 4-значный код</h2>
-        <button class="modal-close" id="pin-modal-close">×</button>
-      </div>
-      <div class="modal-body">
-        <p style="font-size: 0.85rem; color: #888; text-align: center;">Придумайте код, чтобы забронировать эту вещь. Запомните его, чтобы потом отменить бронь!</p>
-        <input type="tel" id="pin-input" maxlength="4" placeholder="••••" style="width: 100%; padding: 15px; background: #2a2a2a; border: 1px solid #444; color: #fff; font-size: 1.5rem; text-align: center; letter-spacing: 10px; border-radius: 4px; outline: none;">
-        <div id="pin-error" style="color: #FF6347; text-align: center; font-size: 0.8rem; margin-top: 10px; display: none;">Неверный код!</div>
-      </div>
-      <div class="modal-footer">
-        <button class="modal-action" id="pin-submit">Подтвердить</button>
-      </div>
-    </div>
+    </section>
   </div>
 
   <script src="script.js"></script>

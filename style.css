@@ -49,23 +49,6 @@ header p { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; co
   color: #FF6347;           /* Делаем их чуть бледнее */
 }
 
-/* ==== FILTERS ==== */
-.filters {
-  display: flex; gap: 10px; margin-bottom: 10px;
-  flex-wrap: wrap; justify-content: center;
-}
-.filters button {
-  padding: 6px 8px; background: transparent;
-  border: 1px solid #333; color: #aaa; border-radius: 2px;
-  cursor: pointer; font-size: 0.55rem; letter-spacing: 2px;
-  text-transform: uppercase; transition: all 0.25s ease;
-}
-.filters button:hover { border-color: #FF6347; color: #FF6347; }
-.filters button.active {
-  background: #FF6347; border-color: #FF6347;
-  color: #1a1a1a; font-weight: 700;
-}
-
 /* ==== WISH LIST ==== */
 .wish-list {
   display: grid;
@@ -231,44 +214,6 @@ header p { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; co
   .modal-footer { padding: 0 20px 20px; }
 }
 
-/* ==== SKELETON (загрузка) ==== */
-.wish-card.skeleton {
-  pointer-events: none;
-  cursor: default;
-  animation: none;
-}
-
-.sk-line,
-.sk-image {
-  background: #2a2a2a;
-  border-radius: 2px;
-  position: relative;
-  overflow: hidden;
-}
-
-.sk-line::after,
-.sk-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    transparent 100%
-  );
-  animation: shimmer 1.4s infinite;
-}
-
-.sk-title { height: 14px; width: 70%; }
-.sk-image { flex: 1 1 auto; min-height: 120px; width: 100%; }
-.sk-price { height: 14px; width: 40%; margin-top: auto; }
-
-@keyframes shimmer {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
 /* ==== ОПИСАНИЕ В МОДАЛКЕ ==== */
 .modal-description {
   font-size: 0.85rem;
@@ -281,3 +226,7 @@ header p { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; co
 .modal-description:empty {
   display: none;
 }
+
+/* Доступность и корректное скрытие пустого состояния */
+.empty[hidden] { display: none !important; }
+.wish-card:focus-visible { outline: 2px solid #FF6347; outline-offset: -3px; }
