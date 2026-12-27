@@ -186,7 +186,25 @@ const WISHES = [
   description: 'Размер M',
   image: 'Polo2.png',
   url: 'https://www.avito.ru/moskva/odezhda_obuv_aksessuary/polo_ralph_lauren_sviter_8482305766'
-}
+},
+  {
+    id: 21,
+    name: 'Ewing 33 HI OG White/Gum',
+    price: 140,
+    currency: 'USD',
+    description: 'Высокие баскетбольные кроссовки Patrick Ewing, белая кожа, резиновая подошва Gum. Артикул 1EW90014-108. Цена на официальном сайте без учёта доставки.',
+    image: 'Ewing33Hi.jpeg',
+    url: 'https://shop.ewingathletics.com/products/33-hi-og-white-gum-preorder'
+  },
+  {
+    id: 22,
+    name: 'Рюкзак MCM × BAPE Dragon',
+    price: 1200,
+    currency: 'USD',
+    description: 'Stark Lunar New Year Black Visetos Day Pack, коллекция 2024 года. Чёрный с золотым драконом. Цена найденного б/у экземпляра на eBay без учёта доставки.',
+    image: 'MCMBapeDragon.jpeg',
+    url: 'https://www.ebay.com/itm/237268781630'
+  }
 ];
 
 const currencySymbols = { RUB: '₽', USD: '$', EUR: '€' };

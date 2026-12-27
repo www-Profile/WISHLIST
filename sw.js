@@ -1,4 +1,4 @@
-const CACHE = 'wishlist-static-v2';
+const CACHE = 'wishlist-static-v3';
 const ASSETS = ['./', './index.html', './style.css', './script.js', './manifest.json'];
 
 self.addEventListener('install', event => {
