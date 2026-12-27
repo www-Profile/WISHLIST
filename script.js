@@ -193,7 +193,7 @@ const WISHES = [
     price: 140,
     currency: 'USD',
     description: 'Высокие баскетбольные кроссовки Patrick Ewing, белая кожа, резиновая подошва Gum. Артикул 1EW90014-108. Цена на официальном сайте без учёта доставки.',
-    image: 'Ewing33Hi.jpeg',
+    image: 'Ewing33Hi.webp',
     url: 'https://shop.ewingathletics.com/products/33-hi-og-white-gum-preorder'
   },
   {
@@ -202,7 +202,7 @@ const WISHES = [
     price: 1200,
     currency: 'USD',
     description: 'Stark Lunar New Year Black Visetos Day Pack, коллекция 2024 года. Чёрный с золотым драконом. Цена найденного б/у экземпляра на eBay без учёта доставки.',
-    image: 'MCMBapeDragon.jpeg',
+    image: 'MCMBapeDragon.webp',
     url: 'https://www.ebay.com/itm/237268781630'
   }
 ];
