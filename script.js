@@ -116,15 +116,6 @@ const WISHES = [
     url: 'https://sokolov.ru/jewelry-catalog/product/94050987/?size=18'
   },
   {
-    id: 13,
-    name: 'Подсветка для монитора',
-    price: 2390,
-    currency: 'RUB',
-    description: 'Радужная автоматическая подсветка, 4-х сторонняя, размер 27 дюймов',
-    image: 'backlight.png',
-    url: 'https://www.ozon.ru/product/chetyr-polosy-svetodiodnaya-lenta-s-adaptivnoy-podsvetkoy-dlya-monitorov-27-skydimo-ambilight-1509951307/?at=1kqp1UmLwCp-jtu1F56DZ4IJDd6vGvrq&sh=evl739uqNg'
-  },
-  {
     id: 14,
     name: 'Худи Gucci с лампасами',
     price: 777,
