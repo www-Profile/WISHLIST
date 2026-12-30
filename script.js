@@ -195,6 +195,28 @@ const WISHES = [
     description: 'Stark Lunar New Year Black Visetos Day Pack, коллекция 2024 года. Чёрный с золотым драконом. Цена найденного б/у экземпляра на eBay без учёта доставки.',
     image: 'MCMBapeDragon.webp',
     url: 'https://www.ebay.com/itm/237268781630'
+  },
+  {
+    id: 23,
+    name: 'Alexander McQueen Oversized Black Lux Gloss',
+    price: 890,
+    currency: 'USD',
+    description: 'Оригинал, чёрная глянцевая модель 682398 W4RY1 1073. Розничная цена при выпуске по данным StockX — $890; актуальная цена производителя не подтверждена. Точной модели в текущем официальном каталоге не найдено.',
+    image: 'McQueenBlackLuxGloss.png',
+    url: 'https://www.alexandermcqueen.com/en-us/ca/men/shoes/sneakers',
+    urlLabel: 'Официальный каталог McQueen',
+    referenceUrl: 'https://stockx.com/alexander-mcqueen-oversized-black-lux-gloss',
+    referenceLabel: 'Точная модель и исходная цена'
+  },
+  {
+    id: 24,
+    name: 'Jean Paul Gaultier Le Beau Paradise Garden',
+    price: 135,
+    currency: 'EUR',
+    description: 'Оригинальная парфюмерная вода (Eau de Parfum), 125 мл. Цена на официальном французском сайте бренда — 135 € (30.12.2026), без доставки.',
+    image: 'LeBeauParadiseGarden.jpg',
+    url: 'https://www.jeanpaulgaultier.com/fr/fr/p/gamme-le-beau/le-beau-paradise-garden-eau-de-parfum-000000000065199801',
+    urlLabel: 'Официальный сайт Jean Paul Gaultier'
   }
 ];
 
@@ -208,6 +230,7 @@ const modalImage = document.getElementById('modal-image');
 const modalPrice = document.getElementById('modal-price');
 const modalDescription = document.getElementById('modal-description');
 const modalLink = document.getElementById('modal-link');
+const modalReference = document.getElementById('modal-reference');
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -312,10 +335,20 @@ function openModal(id) {
 
   if (wish.url) {
     modalLink.href = wish.url;
+    modalLink.textContent = wish.urlLabel || 'Открыть ссылку';
     modalLink.style.display = '';
   } else {
     modalLink.removeAttribute('href');
     modalLink.style.display = 'none';
+  }
+
+  if (wish.referenceUrl) {
+    modalReference.href = wish.referenceUrl;
+    modalReference.textContent = wish.referenceLabel || 'Дополнительная ссылка';
+    modalReference.style.display = '';
+  } else {
+    modalReference.removeAttribute('href');
+    modalReference.style.display = 'none';
   }
 
   modalOverlay.classList.add('active');
